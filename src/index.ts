@@ -18,6 +18,10 @@ const defaultConfig: Config = {
 	global: false,
 }
 
+const ID_PREFIX = 'virtual:modernizr:'
+/** The suffix prevents our URL from being intercepted by other plugins if its path ends with something they match, such as .json */
+const ID_SUFFIX = ':/modernizr'
+
 export default function modernizrPlugin(pluginConfig: Config = defaultConfig): Plugin {
 	return {
 		name: 'vite-plugin-modernizr',
@@ -27,9 +31,9 @@ export default function modernizrPlugin(pluginConfig: Config = defaultConfig): P
 		async resolveId(id, importer) {
 			if (accept(id)) {
 				if (importer) {
-					return `virtual:modernizr:${path.resolve(path.dirname(importer), id)}`
+					return `${ID_PREFIX}${path.resolve(path.dirname(importer), id)}${ID_SUFFIX}`
 				} else {
-					return `virtual:modernizr:${path.resolve(id)}`
+					return `${ID_PREFIX}${path.resolve(id)}${ID_SUFFIX}`
 				}
 			}
 			return null
@@ -37,12 +41,12 @@ export default function modernizrPlugin(pluginConfig: Config = defaultConfig): P
 
 		/* Generate Modernizr JS when a Modernizr config file is loaded */
 		async load(id) {
-			if (!id.startsWith('virtual:modernizr:')) {
+			if (!id.startsWith(ID_PREFIX) || !id.endsWith(ID_SUFFIX)) {
 				return
 			}
 
 			try {
-				const configPath = id.substring('virtual:modernizr:'.length)
+				const configPath = id.substring(ID_PREFIX.length, id.length - ID_SUFFIX.length)
 				const config = JSON.parse(await fs.readFile(configPath, 'utf-8'))
 				config.scriptGlobalName = 'root'
 
