@@ -6,5 +6,6 @@
 /node_modules
 /src
 /tsconfig.json
+/.github
 /pnpm-workspace.yaml
 /test
