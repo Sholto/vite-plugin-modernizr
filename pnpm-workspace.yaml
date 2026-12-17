@@ -1,0 +1,4 @@
+# modernizr 3.13.1 requires markdown-it 13, which has no patched release.
+# Remove this override when modernizr requires a patched version.
+overrides:
+  modernizr>markdown-it: ^14.3.3
