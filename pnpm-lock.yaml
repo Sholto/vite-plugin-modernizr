@@ -163,7 +163,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  modernizr>markdown-it: ^14.3.3
+  modernizr@3.13.1>markdown-it: ^14.3.3
 
 importers:
 
